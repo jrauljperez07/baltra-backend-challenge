@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+    app:
+        build:
+            context: .
+            args:
+                - DEV=true
+        ports:
+            - "8000:8000"
+        volumes:
+            - ./app:/app
+            - dev-static-data:/vol/web
+        command: >
+            sh -c "uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+        env_file:
+            - .env
+        networks:
+            - baltra-net
+    redis:
+        image: redis:7
+        container_name: redis-broker
+        ports:
+            - "6379:6379"
+        networks:
+            - baltra-net
+
+    postgres:
+        image: postgres:15
+        restart: always
+        environment:
+            POSTGRES_USER: ${POSTGRES_USER}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+            POSTGRES_DB: ${POSTGRES_DB}
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks:
+            - baltra-net
+
+    worker:
+        build:
+            context: .
+        container_name: app-worker
+        env_file:
+            - .env
+        command: ["sh", "-c", "echo 'Starting Celery worker...' && celery -A celery_app worker --loglevel=info"]
+        depends_on:
+            - redis
+        volumes:
+            - ./data:/data
+        networks:
+            - baltra-net
+
+    beat:
+        build:
+            context: .
+        container_name: app-beat
+        env_file:
+            - .env
+        command: ["sh", "-c", "echo 'Starting Celery Beat...' && celery -A celery_app beat --loglevel=info --schedule /tmp/celerybeat-schedule"]
+        depends_on:
+            - redis
+        volumes:
+            - ./data:/data
+        networks:
+            - baltra-net
+
+volumes:
+    dev-static-data:
+    postgres_data:
+
+networks:
+    baltra-net:
+        external: true

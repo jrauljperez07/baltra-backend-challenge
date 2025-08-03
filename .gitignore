@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual envs
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and outputs
+*.log
+*.csv
+*.sqlite3
+
+# Celery schedule db
+celerybeat-schedule
+celerybeat.pid
+
+# Docker
+*.pid
+*.sock
+*.db
+.env
+
+# Pytest
+.pytest_cache/
+.cache/
+coverage.*
+
+# Ignore mounted volumes or build artifacts
+build/
+dist/
+*.egg-info/
