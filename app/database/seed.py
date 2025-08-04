@@ -1,18 +1,14 @@
 import uuid
 from sqlalchemy.orm import Session
 from models.whatsapp_group import WhatsAppGroup
+from config.settings import settings
 
 def seed_whatsapp_groups(session: Session):
     predefined_groups = [
         {
-            "id": uuid.UUID("a5e9d2fc-2d1d-4b3f-8a16-dc48d792ef18"),
-            "name": "Marketing Team",
-            "phone_number": "+1234567890"
-        },
-        {
-            "id": uuid.UUID("b6c0de1a-3b5f-423e-b60b-511b8f3479ef"),
-            "name": "Sales Team",
-            "phone_number": "+0987654321"
+            "id": uuid.UUID("c7d1e2b3-4f6a-4c8b-9d0e-1f2a3b4c5d6e"),
+            "name": "Jesus Raul Jimenez Perez",
+            "phone_number": "528121945288",
         }
     ]
 

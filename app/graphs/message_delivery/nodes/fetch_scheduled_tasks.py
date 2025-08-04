@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from typing import List
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from models.scheduled_task import ScheduledTask, TaskStatus
 from models.message import Message
 
@@ -22,7 +22,10 @@ class FetchScheduledTasksNode:
                     ScheduledTask.status == TaskStatus.scheduled,
                     ScheduledTask.send_at <= now
                 )
-                .join(Message)
+                .options(
+                    joinedload(ScheduledTask.message),
+                    joinedload(ScheduledTask.group)
+                )
                 .all()
             )
 
@@ -33,15 +36,24 @@ class FetchScheduledTasksNode:
 
             result = []
             for task in tasks:
+                if not task.group:
+                    logger.warning(f"Task {task.id} has no associated group.")
+                    continue
+
                 result.append({
                     "task_id": str(task.id),
                     "message_id": str(task.message_id),
                     "group_id": str(task.group_id),
                     "send_at": task.send_at.isoformat(),
                     "message": task.message.content,
+                    "group": {
+                        "id": str(task.group.id),
+                        "name": task.group.name,
+                        "phone_number": task.group.phone_number,
+                        "whatsapp_id": task.group.whatsapp_id
+                    }
                 })
 
-            logger.info(f"Found {len(result)} scheduled task(s) ready to be sent.")
             state["tasks_to_send"] = result
 
         return state

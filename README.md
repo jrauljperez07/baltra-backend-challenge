@@ -29,16 +29,23 @@ This backend powers the scheduling, generation, and delivery of WhatsApp message
 Configure your environment via `.env` file:
 
 ```env
-POSTGRES_USER=your_user
-POSTGRES_PASSWORD=your_password
-POSTGRES_DB=your_db
+AWS_ACCESS_KEY_ID=sample-access-key
+AWS_SECRET_ACCESS_KEY=sample-secret-key
+AWS_REGION=us-west-2
+
+BEDROCK_MODEL_ID=anthropic.claude-3-5-sonnet-20240620-v1:0
+
+POSTGRES_USER=sampleuser
+POSTGRES_PASSWORD=samplepassword
+POSTGRES_DB=sampledb
 POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
 
-REDIS_HOST=redis
-REDIS_PORT=6379
+CELERY_BROKER_URL=redis://redis:6379/0
+CELERY_BACKEND_URL=redis://redis:6379/0
 
-WHATSAPP_API_TOKEN=your_token_here
+WHATSAPP_ACCESS_TOKEN=sample-access-token
+WHATSAPP_PHONE_NUMBER_ID=sample-phone-number-id
 ````
 
 ---

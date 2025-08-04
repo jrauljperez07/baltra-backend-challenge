@@ -15,16 +15,11 @@ services:
             sh -c "uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
         env_file:
             - .env
-        networks:
-            - baltra-net
     redis:
         image: redis:7
         container_name: redis-broker
         ports:
             - "6379:6379"
-        networks:
-            - baltra-net
-
     postgres:
         image: postgres:15
         restart: always
@@ -36,9 +31,6 @@ services:
             - "5432:5432"
         volumes:
             - postgres_data:/var/lib/postgresql/data
-        networks:
-            - baltra-net
-
     worker:
         build:
             context: .
@@ -50,9 +42,6 @@ services:
             - redis
         volumes:
             - ./data:/data
-        networks:
-            - baltra-net
-
     beat:
         build:
             context: .
@@ -64,13 +53,6 @@ services:
             - redis
         volumes:
             - ./data:/data
-        networks:
-            - baltra-net
-
 volumes:
     dev-static-data:
     postgres_data:
-
-networks:
-    baltra-net:
-        external: true

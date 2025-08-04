@@ -23,8 +23,11 @@ class Settings(BaseSettings):
     CELERY_BROKER_URL:      str = Field(..., env="CELERY_BROKER_URL")
     CELERY_BACKEND_URL:     str = Field(..., env="CELERY_BACKEND_URL")
 
+    WHATSAPP_ACCESS_TOKEN:  str = Field(..., env="WHATSAPP_ACCESS_TOKEN")
+    WHATSAPP_PHONE_NUMBER_ID: str = Field(..., env="WHATSAPP_PHONE_NUMBER_ID")
+
+
     class Config:
         env_file = ".env"
-
 
 settings = Settings()
