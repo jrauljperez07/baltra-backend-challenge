@@ -1,7 +1,3 @@
-"""
-ScheduledTask model for the application.
-path: models/scheduled_task.py
-"""
 from sqlalchemy import Column, DateTime, Enum, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship

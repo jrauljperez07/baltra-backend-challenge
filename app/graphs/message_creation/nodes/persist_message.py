@@ -1,8 +1,3 @@
-"""
-PersistMessageNode is responsible for persisting a message and optionally scheduling a task in the database.
-path: graphs/message_creation/nodes/persist_message.py
-"""
-
 import logging
 from sqlalchemy.orm import Session
 from typing import Callable, List

@@ -1,8 +1,3 @@
-"""
-UpdateTaskStatusNode updates the database status of each scheduled task after sending.
-path: graphs/message_delivery/nodes/update_task_status.py
-"""
-
 import logging
 from datetime import datetime
 from typing import Dict, Callable

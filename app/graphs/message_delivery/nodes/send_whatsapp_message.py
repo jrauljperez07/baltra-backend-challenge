@@ -1,8 +1,3 @@
-"""
-SendWhatsAppMessageNode simulates sending messages to WhatsApp groups.
-path: graphs/message_delivery/nodes/send_whatsapp_message.py
-"""
-
 import logging
 from time import sleep
 from random import random

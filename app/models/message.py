@@ -1,8 +1,3 @@
-"""
-Message model for the application.
-path: models/message.py
-"""
-
 from sqlalchemy import Column, String, Text, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship

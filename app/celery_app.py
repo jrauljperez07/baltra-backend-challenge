@@ -1,7 +1,3 @@
-"""
-Celery application setup for the worker and beat.
-path: celery_app.py
-"""
 import logging
 from config.settings import settings
 from beat_schedule import beat_schedule

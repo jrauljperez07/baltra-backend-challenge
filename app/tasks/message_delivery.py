@@ -1,8 +1,3 @@
-"""
-Message delivery task for the Celery application.
-Path: tasks/message_delivery.py
-"""
-
 from celery_app import celery_app
 from graphs.message_delivery.graph import build_message_delivery_graph
 import logging

@@ -1,8 +1,3 @@
-"""
-Compose a user-facing message based on the scheduling action and relevant details.
-path: graphs/message_creation/nodes/compose_user_message.py
-"""
-
 import logging
 from llm import get_llm
 from langchain_core.prompts import PromptTemplate

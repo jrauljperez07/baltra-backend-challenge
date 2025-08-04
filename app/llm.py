@@ -1,7 +1,3 @@
-"""
-LLM initialization module for Amazon Bedrock using LangChain.
-path: llm.py
-"""
 import boto3
 import logging
 from config.settings import settings
@@ -10,7 +6,6 @@ from langchain_aws import ChatBedrock
 logger = logging.getLogger(__name__)
 
 def get_llm():
-    """Returns a LangChain-compatible Claude v3 instance using Amazon Bedrock."""
     try:
         session = boto3.Session(
             aws_access_key_id=settings.AWS_ACCESS_KEY_ID,

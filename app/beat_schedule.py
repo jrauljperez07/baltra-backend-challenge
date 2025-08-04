@@ -1,7 +1,3 @@
-"""
-Beat schedule configuration for the Celery tasks.
-Path: beat_schedule.py
-"""
 from celery.schedules import crontab
 
 beat_schedule = {

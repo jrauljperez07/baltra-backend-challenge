@@ -1,7 +1,3 @@
-"""
-Graph definition for WhatsApp message creation.
-path: graphs/message_creation/graph.py
-"""
 import logging
 from langgraph.graph import StateGraph, END
 from langchain_core.runnables import Runnable

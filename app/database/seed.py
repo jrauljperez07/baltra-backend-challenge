@@ -1,7 +1,3 @@
-"""
-Seed script for WhatsApp groups in the database.
-Path: database/seed.py
-"""
 import uuid
 from sqlalchemy.orm import Session
 from models.whatsapp_group import WhatsAppGroup

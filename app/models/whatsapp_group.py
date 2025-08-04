@@ -1,7 +1,3 @@
-"""
-WhatsAppGroup model for the application.
-path: models/whatsapp_group.py
-"""
 from sqlalchemy import Column, String, Integer
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship

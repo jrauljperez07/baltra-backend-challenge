@@ -1,8 +1,3 @@
-"""
-LogMessageDeliveryNode stores a record of each delivery attempt in a DeliveryLog table.
-path: graphs/message_delivery/nodes/log_message_delivery.py
-"""
-
 import logging
 from typing import Dict, Callable
 from datetime import datetime

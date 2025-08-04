@@ -1,7 +1,3 @@
-"""
-Synchronous database module for SQLAlchemy with PostgreSQL.
-path: database/database_sync.py
-"""
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from config.settings import settings

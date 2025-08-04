@@ -1,7 +1,3 @@
-"""
-Generate a WhatsApp message and extract send_at from an idea.
-path: graphs/message_creation/nodes/generate_message.py
-"""
 from graphs.message_creation.state import MessageCreationState
 from llm import get_llm
 from datetime import datetime

@@ -1,8 +1,3 @@
-"""
-ValidateInputNode is responsible for validating the input data for message creation.
-path: graphs/message_creation/nodes/validate_input.py
-"""
-
 from typing import Union
 from datetime import datetime
 from graphs.message_creation.state import MessageCreationState

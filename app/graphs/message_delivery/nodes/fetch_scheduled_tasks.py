@@ -1,8 +1,3 @@
-"""
-FetchScheduledTasksNode retrieves all scheduled tasks due for delivery.
-path: graphs/message_delivery/nodes/fetch_scheduled_tasks.py
-"""
-
 from datetime import datetime, timezone
 from typing import List
 from sqlalchemy.orm import Session

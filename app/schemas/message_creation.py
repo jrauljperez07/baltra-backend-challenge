@@ -1,7 +1,3 @@
-"""
-Schemas for WhatsApp message creation.
-path: schemas/message_creation.py
-"""
 from typing import Optional, List
 from datetime import datetime
 from pydantic import BaseModel, Field
