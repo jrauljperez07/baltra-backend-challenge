@@ -1,4 +1,3 @@
-# models/delivery_log.py
 from sqlalchemy import Column, String, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from database.base import Base

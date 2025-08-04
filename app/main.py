@@ -3,7 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 from routers.health_router import router as health_router
-from routers.message_creation import router as message_creation_router
+from routers.messages import router as messages_router
+from routers.groups import router as groups_router
+
 from database.base import Base
 from database.database_async import engine
 from config.settings import settings
@@ -32,8 +34,8 @@ app.add_middleware(
 )
 
 app.include_router(health_router)
-app.include_router(message_creation_router)
-
+app.include_router(messages_router)
+app.include_router(groups_router)
 
 @app.on_event("startup")
 async def on_startup():
