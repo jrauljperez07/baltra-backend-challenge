@@ -12,8 +12,7 @@ class WhatsAppGroup(Base):
     __tablename__ = "whatsapp_groups"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    whatsapp_id = Column(String, nullable=False, unique=True)
     name = Column(String, nullable=False)
-    members_count = Column(Integer, nullable=True)
+    phone_number = Column(String, nullable=True)
 
     tasks = relationship("ScheduledTask", back_populates="group")
